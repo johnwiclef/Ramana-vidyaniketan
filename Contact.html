@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles_a.css">
+    <title>Contact Us</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #fff, #fce4ec);
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        /* Container for the cards */
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+/* Styling for individual cards */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 250px;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* Hover effect for cards */
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Icon styles */
+.icon {
+    background: darkred;
+    color: white;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    font-size: 28px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Headings inside the cards */
+.card h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* Paragraph styling inside cards */
+.card p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Email and phone links */
+.card a {
+    color: darkred;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+        
+        .form-location-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .form-container, .location-container {
+            flex: 1;
+            max-width: 48%;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+        }
+        .input-group {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        .input-group input, .input-field {
+            width: 48%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .input-field {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .submit-btn {
+            width: 100%;
+            background: darkred;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background: red;
+        }
+    </style>
+</head>
+<body>
+  
+  <header>
+    <div class="logo">
+      <img src= "images/logo.png"  alt="Course Logo">
+      <h1>Ramana Vidyaniketan</h1>
+    </div>
+    <nav>
+      <a href="project.html">HOME</a>
+      <a href="about_us.html">ABOUT US</a>
+      <a href="Gallery.html">GALLERY</a>
+      <a href="Contact.html">CONTACT</a>
+    </nav>
+  </header>
+  
+  <h2>We'd love to hear from you</h2>
+
+  <p>Our friendly team is always here to chat.</p>
+  
+   <div class="container">
+  
+ <div class="card">
+  
+   <div class="icon">📧</div>
+  
+   <h3>Email</h3>
+  
+  <p>Our friendly team is here to help.</p>
+  
+ <p class="email"><a href="mailto:ramanavidyaniketan@gmail.com">ramanavidyaniketan@gmail.com</a></p>
+  
+   </div>
+  
+   <div class="card">
+  
+  <div class="icon">📍</div>
+  
+   <h3>Location</h3>
+  
+   <p class="location">Thambu Chetty Palya main roaad,Akshaya Nagar 2nd block,Ramamurthy Nagar,<br>Bengaluru, Karnataka - 560 016</p>
+  </div>
+  
+   <div class="card">
+  
+  <div class="icon">📞</div>
+  
+   <h3>Phone</h3>
+   <p>Mon-Sat from 8 AM to 5 PM.</p>
+  
+ <p class="phone">(080) 2565 /6905</p>
+  
+ </div>
+  
+ </div>
+
+    <div class="form-location-wrapper">
+        <div class="form-container">
+            <h2>Get in touch</h2>
+            <p>We’d love to hear from you. Please fill out this form.</p>
+            <form action="test2.php" method="post" onsubmit="return validateForm()">
+                <div class="input-group">
+                    <input type="text" name="firstName" placeholder="First Name" pattern="[A-Za-z\s]+" title="Please enter only letters and spaces" required>
+                    <input type="text" name="lastName" placeholder="Last Name" pattern="[A-Za-z\s]+" title="Please enter only letters and spaces" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="Email ID" required>
+                    <input type="tel" name="phone" placeholder="Phone Number" pattern="[0-9]+" title="Please enter only numbers" required>
+                </div>
+                <textarea class="input-field" name="message" id="message" rows="5" placeholder="Message:" required></textarea>
+                <span id="messageError" style="color: red;"></span>
+                <button type="submit" class="submit-btn">Send message</button>
+            </form>
+        </div>
+        <div class="location-container">
+            <h2>Locate Us</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.234701941031!2d77.67882997491928!3d13.020720587299158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1162d9e73f57%3A0xccbe6f2b313b851e!2sRAMANA%20VIDYANIKETAN!5e0!3m2!1sen!2sin!4v1738686994291!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+    <script>
+        function validateForm() {
+            let message = document.getElementById("message").value.trim();
+            let messageError = document.getElementById("messageError");
+            if (message === "") {
+                messageError.textContent = "Message is required.";
+                return false;
+            } else {
+                messageError.textContent = "";
+                return true;
+            }
+        }
+    </script>
+<br><br>
+<footer>
+  <div class="footer-container">
+  
+    <div>
+      <h3>Contact Us</h3>
+      <ul>
+        <li><strong>Location:</strong>Thambu Chetty Palya main roaad,Akshaya Nagar<br> 2nd block,Ramamurthy Nagar,<br>Bengaluru, Karnataka - 560 016</li>
+        <li><strong>Phone:</strong>(080) 2565 /6905</li>
+        <li><strong>Email:</strong>ramanavidyaniketan@gmail.com</li>
+      </ul>
+    </div>
+
+   
+    <div>
+      <h3>Follow Us</h3>
+      <ul>
+        <li><a href="https://www.instagram.com/schoolhandle" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+        <li><a href="https://www.youtube.com/@ramanavidyaniketan1947" target="_blank"><i class="fab fa-youtube"></i> YouTube</a></li>
+        <li><a href="https://www.facebook.com/schoolhandle" target="_blank"><i class="fab fa-facebook"></i> Facebook</a></li>
+      </ul>
+    </div>
+
+   
+    <div>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="Gallery.html">Gallery</a></li>
+        <li><a href="Admission.html">Admission</a></li>
+        <li><a href="about_us.html#">About Us</a></li>
+      </ul>
+    </div>
+
+    
+    <div class="footer-map">
+      <h3>Our Location</h3>
+      <a href="https://maps.app.goo.gl/NSptwFgaJv25R1pb8" target="_blank">
+        <img src="https://cdn.dribbble.com/users/869811/screenshots/9978997/media/6a9a5f9d6397d5c193b340b880305f92.png" alt="Google Maps">
+      </a>
+    </div>
+  </div>
+
+ 
+  <div class="footer-bottom">
+    <p>&copy; 2025 Ramana Vidyaniketan. All rights reserved. | <a href="#">Privacy Policy</a></p>
+  </div>
+  </footer>
+</body>
+</html>

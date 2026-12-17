@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Announcement Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f4f4f4;
+    }
+    .form-container {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    label {
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 10px; /* Add margin for spacing between buttons */
+    }
+    button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Post an Announcement</h2>
+    <form action="test.php" method="POST">
+      <label for="start-date">Start Date:</label>
+      <input type="date" id="start-date" name="start_date" required>
+
+      <label for="end-date">End Date:</label>
+      <input type="date" id="end-date" name="end_date" required>
+
+      <label for="announcement">Announcement:</label>
+      <textarea id="announcement" name="announcement" rows="4" required></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <a href="list_contacts.php">
+      <button type="button">Check Query</button> 
+    </a>
+
+    <a href="applicant_print.php">
+      <button type="button">Applicants</button> 
+    </a>
+
+    <a href="staff_applicant.php">
+      <button type="button">Staff Applicants</button>
+    </a>
+  </div>
+</body>
+</html>

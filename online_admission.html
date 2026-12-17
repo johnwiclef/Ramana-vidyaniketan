@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>School Admission Form</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+        }
+
+        header {
+            background-color: #EFDECD;
+            padding: 20px 50px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header .logo img {
+            height: 150px;
+            margin-right: 10px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin: 0;
+        }
+
+        header nav a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+            border-radius: 5px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        input[type="tel"],
+        select,
+        textarea,
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        footer {
+            background-color: #EFDECD;
+            color: #000;
+            padding: 30px 20px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        footer .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+        }
+
+        footer h3 {
+            font-size: 1.4em;
+            color: #000;
+        }
+
+        footer ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        footer li {
+            margin: 10px 0;
+            font-size: 1.1rem;
+            color: #000;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: #000;
+            font-size: 1.2em;
+        }
+
+        footer a:hover {
+            color: #9E7B5D;
+            transform: scale(1.1);
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        footer .footer-map a {
+            text-decoration: none;
+            color: #000;
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        footer .footer-map img {
+            width: 150px;
+            margin-bottom: 10px;
+            transition: transform 0.3s;
+        }
+
+        footer .footer-map img:hover {
+            transform: scale(1.1);
+        }
+
+        footer .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 1rem;
+            color: #000;
+        }
+
+        footer .footer-bottom a {
+            text-decoration: none;
+            color: #9F8170;
+        }
+
+        footer .footer-bottom a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="Course Logo">
+            <h1>Ramana Vidyaniketan</h1>
+        </div>
+        <nav>
+            <a href="project.html">HOME</a>
+            <a href="about_us.html#">ABOUT US</a>
+            <a href="Gallery.html">GALLERY</a>
+            <a href="Contact.html">CONTACT</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Student Application Form</h2>
+        <div class="container">
+            <form action="process_application.php" method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+                <label for="fullname">Full Name:</label>
+                <input type="text" id="fullname" name="fullname" required oninput="validateText(this)" onchange="validateText(this)">
+                <span id="fullnameError" style="color: red;"></span>
+    
+                <label for="gender">Gender:</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+    
+                <label for="dob">Date of Birth:</label>
+                <input type="date" id="dob" name="dob" required onchange="validateDob(this)">
+                <span id="dobError" style="color: red;"></span>
+    
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required oninput="validatePhone(this)" onchange="validatePhone(this)">
+                <span id="phoneError" style="color: red;"></span>
+    
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required onchange="validateEmail(this)">
+                <span id="emailError" style="color: red;"></span>
+    
+                <label for="fathername">Father's Name:</label>
+                <input type="text" id="fathername" name="fathername" required oninput="validateText(this)" onchange="validateText(this)">
+                <span id="fathernameError" style="color: red;"></span>
+    
+                <label for="mothername">Mother's Name:</label>
+                <input type="text" id="mothername" name="mothername" required oninput="validateText(this)" onchange="validateText(this)">
+                <span id="mothernameError" style="color: red;"></span>
+    
+                <label for="address">Address:</label>
+                <textarea id="address" name="address" required onchange="validateAddress(this)"></textarea>
+                <span id="addressError" style="color: red;"></span>
+    
+                <label for="grade">Applying for Grade:</label>
+                <select id="grade" name="grade" required onchange="validateDob(document.getElementById('dob'))">
+                    <option value="">Select Grade</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                </select>
+    
+                <label for="tc">Transfer Certificate:</label>
+                <input type="file" id="tc" name="tc" accept=".pdf,.jpg,.jpeg,.png" required>
+    
+                <label for="marks">Marks Card:</label>
+                <input type="file" id="marks" name="marks" accept=".pdf,.jpg,.jpeg,.png" required>
+    
+                <label for="birth">Birth Certificate:</label>
+                <input type="file" id="birth" name="birth" accept=".pdf,.jpg,.jpeg,.png" required>
+    
+                <button type="submit">Submit Application</button>
+            </form>
+        </div>
+    
+        <script>
+            function validateText(input) {
+                input.value = input.value.replace(/[^a-zA-Z\s]/g, '');
+                let errorSpan = document.getElementById(input.id + "Error");
+                if (input.value.trim() === "") {
+                    errorSpan.textContent = "This field is required.";
+                } else if (!/^[a-zA-Z\s]+$/.test(input.value)) {
+                    errorSpan.textContent = "Only letters and spaces are allowed.";
+                } else {
+                    errorSpan.textContent = "";
+                }
+            }
+    
+            function validateEmail(input) {
+                let errorSpan = document.getElementById(input.id + "Error");
+                if (input.value.trim() === "") {
+                    errorSpan.textContent = "This field is required.";
+                } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value)) {
+                    errorSpan.textContent = "Please enter a valid email address.";
+                } else {
+                    errorSpan.textContent = "";
+                }
+            }
+    
+            function validateAddress(input) {
+                let errorSpan = document.getElementById(input.id + "Error");
+                if (input.value.trim() === "") {
+                    errorSpan.textContent = "This field is required.";
+                } else {
+                    errorSpan.textContent = "";
+                }
+            }
+    
+            function validatePhone(input) {
+                input.value = input.value.replace(/\D/g, '');
+                if (input.value.length > 10) {
+                    input.value = input.value.slice(0, 10);
+                }
+                let errorSpan = document.getElementById(input.id + "Error");
+                if (input.value.length !== 10) {
+                    errorSpan.textContent = "Phone number must be 10 digits.";
+                } else {
+                    errorSpan.textContent = "";
+                }
+            }
+    
+            function validateDob(input) {
+                let errorSpan = document.getElementById("dobError");
+                let dob = input.value;
+                let grade = document.getElementById("grade").value;
+                let today = new Date();
+                let minBirthYear = today.getFullYear() - (parseInt(grade) + 5);
+                let maxBirthYear = today.getFullYear() - (parseInt(grade) + 7);
+                let minDate = new Date(minBirthYear, today.getMonth(), today.getDate()).toISOString().split("T")[0];
+                let maxDate = new Date(maxBirthYear, today.getMonth(), today.getDate()).toISOString().split("T")[0];
+    
+                if (!dob) {
+                    errorSpan.textContent = "This field is required.";
+                } else if (grade === "") {
+                    errorSpan.textContent = "Please select a grade first.";
+                } else if (dob > minDate || dob < maxDate) {
+                    errorSpan.textContent = "Invalid Date of Birth for the selected grade.";
+                } else {
+                    errorSpan.textContent = "";
+                }
+            }
+    
+            function validateForm() {
+                let isValid = true;
+    
+                validateText(document.getElementById("fullname"));
+                validateEmail(document.getElementById("email"));
+                validateText(document.getElementById("fathername"));
+                validateText(document.getElementById("mothername"));
+                validateAddress(document.getElementById("address"));
+                validatePhone(document.getElementById("phone"));
+                validateDob(document.getElementById("dob"));
+    
+                let errorSpans = document.querySelectorAll("span[id$='Error']");
+                errorSpans.forEach(function (span) {
+                    if (span.textContent !== "") {
+                        isValid = false;
+                    }
+                });
+    
+                return isValid;
+            }
+        </script>
+    </div>
+          
+ <footer>
+    <div class="footer-container">
+      <!-- Contact Us Section -->
+      <div>
+        <h3>Contact Us</h3>
+        <ul>
+          <li><strong>Location:</strong>Thambu Chetty Palya main roaad,Akshaya Nagar 2nd block,Ramamurthy Nagar,<br>Bengaluru, Karnataka - 560 016</li>
+          <li><strong>Phone:</strong>(080) 2565 /6905</li>
+          <li><strong>Email:</strong>ramanavidyaniketan@gmail.com</li>
+        </ul>
+      </div>
+
+      <!-- Follow Us Section -->
+      <div>
+        <h3>Follow Us</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/schoolhandle" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+          <li><a href="https://www.youtube.com/@ramanavidyaniketan1947" target="_blank"><i class="fab fa-youtube"></i> YouTube</a></li>
+          <li><a href="https://www.facebook.com/schoolhandle" target="_blank"><i class="fab fa-facebook"></i> Facebook</a></li>
+        </ul>
+      </div>
+
+      <!-- Quick Links Section -->
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="Contact.html">Contact</a></li>
+          <li><a href="Gallery.html">Gallery</a></li>
+          <li><a href="Admission.html">Admission</a></li>
+          <li><a href="about_us.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Location Section -->
+      <div class="footer-map">
+        <h3>Our Location</h3>
+        <a href="https://maps.app.goo.gl/NSptwFgaJv25R1pb8" target="_blank">
+          <img src="https://cdn.dribbble.com/users/869811/screenshots/9978997/media/6a9a5f9d6397d5c193b340b880305f92.png" alt="Google Maps">
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <p>&copy; 2025 Ramana Vidyaniketan. All rights reserved. | <a href="#">Privacy Policy</a></p>
+    </div>
+  </footer>
+</body>
+</html>
+
+
+
+
+
